@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>Window cleaning site demo</title>
+<meta name="claude:search" content="A design demo of a website for a made-up window cleaning company in Cincinnati. A cleaner in a blue and white spacesuit pulls a sheet of water from his squeegee above a flying van, with the Earth behind them. Visitors type a first name and an address, watch the van fly to a 3D street, choose windows and a time, and see the text message they would send; nothing is sent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@100,260&display=block&text=%20%2C.0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%E2%80%99%C2%B7">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="phone.css" media="(max-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="quote.css">
+<link rel="stylesheet" href="order.css">
+<link rel="stylesheet" href="fit.css">
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="river.css">
+<link rel="modulepreload" fetchpriority="low" href="js/ui.js"><link rel="modulepreload" fetchpriority="low" href="js/order.js"><link rel="modulepreload" fetchpriority="low" href="js/vanname.js"><link rel="modulepreload" fetchpriority="low" href="js/stills.js"><link rel="modulepreload" fetchpriority="low" href="js/layouts.js"><link rel="modulepreload" fetchpriority="low" href="js/phone.js">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js"
+} }
+</script>
+<script src="businesses.js"></script>
+<!-- First visit: the sky asleep (a small picture), then the live sky in the same sleeping state, then his stroke wakes it (moments.js). Not live in 7.5 s: the finished picture instead. -->
+<script>(()=>{let seen;const c=document.documentElement.classList,q=location.search;try{seen=sessionStorage.getItem('opened')}catch(e){}if(/poster=sleep/.test(q)||!seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash&&!/poster=/.test(q))c.add('opening')})()</script>
+</head>
+<body>
+<main id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="poster" id="poster" aria-hidden="true"></div>
+  <script>(()=>{const c=document.documentElement.classList,S=document.getElementById('stage'),P=document.getElementById('poster');let kind='';
+  const key=()=>{const r=innerWidth/innerHeight;return r>=1&&innerHeight<500?'low':r<1&&innerWidth>=600?'tablet':Object.entries(r>=1?{narrow:1.333,wide0:1.42,wide:1.6,wide2:1.82,wide3:2.06}:{phone:.462,mid:.52,short:.587}).sort((a,b)=>Math.abs(Math.log(a[1]/r))-Math.abs(Math.log(b[1]/r)))[0][0]},
+  put=n=>{kind=n;const k=window.__pictureKey=key(),o=[...P.children];if(o.some(d=>d.dataset.k===n+k))return;const d=document.createElement('div'),i=new Image();d.className=n;d.dataset.k=n+k;i.alt='';i.fetchPriority='high';i.onload=()=>{d.classList.add('in');setTimeout(()=>o.forEach(x=>x.remove()),1000)};i.src='assets/'+n+'-'+k+'.webp';d.append(i);P.append(d);dispatchEvent(new Event('picture'))};
+  window.__early=()=>new Promise(r=>{const i=new Image();i.fetchPriority='high';i.onload=i.onerror=r;i.src='assets/still-'+key()+'.webp'});
+  window.__finished=()=>{c.remove('opening','playing');S.classList.remove('live');if(!P.isConnected){P.replaceChildren();S.prepend(P);S.prepend(document.getElementById('gl'))}put('still');dispatchEvent(new Event('finished'))};
+  addEventListener('resize',()=>{if(P.isConnected&&!S.classList.contains('live'))put(kind)});
+  if(c.contains('opening')){put('sleep');setTimeout(()=>{if(c.contains('opening')&&!c.contains('playing')&&!/poster=/.test(location.search)){try{sessionStorage.setItem('opened','1')}catch(e){}__finished()}},Math.max(0,7500-performance.now()))}else put('still')})()</script>
+  <div class="dip" id="dip" aria-hidden="true"></div>
+  <div class="col" id="col">
+  <header class="top" id="top">
+    <div class="who"><p class="name" id="name"></p><p class="town" id="town"></p><a class="rating" id="proof" hidden></a></div>
+    <button class="back" id="back" type="button" hidden>Back to the van</button>
+    <a class="tel" id="tel" href="#"></a>
+  </header>
+  <script>(()=>{const s='demo',B=window.BUSINESSES||[],b=B.find(x=>x.slug===s)||B[0],$=i=>document.getElementById(i);if(!b)return;$('name').textContent=b.name.replace(/& /g,'&\u00a0');$('town').textContent=b.city?'Window cleaning in '+b.city:'Window cleaning';if(b.phone){$('tel').textContent=b.phone;$('tel').href='tel:'+b.phoneHref}else $('tel').hidden=true})()</script>
+  <div class="foot" id="foot">
+    <h1 class="headline" id="line"><span>You’re looking</span> <span>through last</span> <span>year’s rain.</span></h1>
+    <form class="quote o" id="quote" novalidate aria-label="Find your house and order your quote"></form>
+  </div>
+  </div>
+  <nav class="places" id="places" aria-label="Sections"></nav>
+  <section class="panel" id="panel" hidden></section>
+</main>
+<script type="module" src="js/ui.js"></script>
+<script type="module" src="js/order.js"></script>
+</body>
+</html>

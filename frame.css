@@ -1,0 +1,2 @@
+/* FRAME: small rules of the picture itself. Loaded last. The house is a light far out on the world, so its tag stands above the horizon on a hair-thin stem. */
+@media (min-aspect-ratio:1/1) and (min-height:500px){ .o-pin i{ display:none; } .foot .o-pin span,.o-pin span{ top:-64px!important; } .o-pin::after{ content:""; position:absolute; left:-.5px; top:-38px; width:1px; height:26px; background:linear-gradient(rgba(255,236,200,.75),rgba(255,214,140,0)); } }

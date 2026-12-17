@@ -1,0 +1,25 @@
+// THE SHARED PLAN OF "THE RIVER". One small file that the current (current.js), the globe and the lighting all read, so they always agree.
+// UPDATED 17:50 to "OWNER, 17:48": the man and his sheet stand alone on black; the current is one broad calm swell low across the page, from the house light on Earth, under the van, to and through the form. GLOBE, SUN and HOUSE moved with it. Colours: blue, white, gold on black only.
+// Numbers are px of a 1440x900 drawing (lying) or 390x844 (upright). y runs down. Use plan(W,H) for real CSS px in any window.
+// FOR THE GLOBE: draw it into the main scene like the old giant of air.js: output alpha 0 (not 1), so the water can pass in front of it; renderOrder between -20 and -4 (sky is -30, golden stars -29).
+// Each point of the path: x, y, half width, what it hangs on ('e' the globe, 'm' man, van and title, 'f' the form's left edge), distance from the lens.
+// GLOBE: centre x, centre y, radius.   SUN: 'at' = where its disc breaks over the globe's edge (degrees, 0 right, -90 up); 'dir' = where light comes FROM for shading, in the camera's own axes (x right, y up, z to the viewer)
+export const GLOBE={ wide:[-140,1080,760], tall:[-66,622,372] };
+export const SUN={ at:-76, dir:[-.62,.66,.42], color:[1,.95,.84] };
+export const HOUSE=[260,600];                     // "Your house?", wide picture: the wish only, the globe builder may move it
+const lim=(E,deg,k,w,d=60)=>{ const a=deg*Math.PI/180; return [E[0]+Math.cos(a)*(E[2]+k),E[1]+Math.sin(a)*(E[2]+k),w,'e',d]; }, E=GLOBE.wide, e=GLOBE.tall;
+export const PATH={
+  wide:{ W:1440,H:900, pts:[[248,608,8,'e',52],[296,596,30,'e',40],[360,580,62,'m',28],[446,572,90,'m',20],[548,588,110,'m',14],[656,612,118,'m',10],[770,622,116,'m',7.6],[880,602,108,'m',7.2],[985,572,102,'f',8],[1100,560,104,'f',9.5],[1230,586,110,'f',11],[1370,606,114,'f',13],[1560,584,120,'f',15]] },
+  // upright: drawn on the open picture area between header and title, 390 x 400 (the same numbers phone.js uses); setFit() hangs it on the real one
+  tall:{ W:390,H:844, pts:[[4,6,3,'h',50],[26,10,11,'h',38],[52,12,22,'h',26],[158,362,32,'m',17],[200,368,38,'m',12],[244,370,40,'m',9],[288,366,40,'m',7.4],[326,358,38,'m',7.2],[362,350,37,'m',8],[400,350,38,'m',9.5],[440,358,40,'m',11],[480,364,42,'m',13],[530,360,44,'m',15]] } };
+// where the water runs in front of the van's wheels: x from, x to, y (the rest of it passes behind him)
+export const LIP={ wide:[500,985,674], tall:[120,366,378] };
+let FIT=null, ASIDE=null; export const setFit=(f,g)=>{ FIT=f?.y1?f:null; ASIDE=g?.van?g:null; };   // g: he and the van have closed up for a narrow window (layout.js room())
+// the plan in CSS px of this window: one scale for everything; very wide windows give the extra room to the outside, never to the middle of the group
+export function plan(W,H){ if(W<H&&FIT) return upright(W,H); const P=lying(W,H), G=ASIDE; if(!G) return P; const X=x=>G.x0+G.dx+(x-G.x0)*G.s, Y=y=>G.y0+G.dy+(y-G.y0)*G.s; for(const p of P.pts) if(p.a==='m'){ p.x=X(p.x); p.y=Y(p.y); p.w*=G.s; } else if(p.a==='f') p.x+=G.dx; P.lip=[X(P.lip[0]),X(P.lip[1]),Y(P.lip[2])]; return P; }
+function lying(W,H){ const wide=W>=H, n=wide?'wide':'tall', P=PATH[n], k=Math.min(W/P.W,H/P.H), ox=(W-P.W*k)/2, oy=wide?(H-P.H*k)/2:0, off={ e:wide?Math.min(ox,90*k):ox*.5, m:ox, f:wide?ox*1.2:ox }, G=GLOBE[n], low=wide&&H<500?76*k:0 /* a phone held sideways: the van stands lower, the swell with him */, A=SUN.at*Math.PI/180, g={x:G[0]*k+off.e,y:G[1]*k+(wide?oy:0),r:G[2]*k};
+  return { k, off:{...off,y:oy}, lip:[LIP.wide[0]*k+ox,LIP.wide[1]*k+ox,LIP.wide[2]*k+oy+low*1.12], wide, globe:g, sun:{...SUN,x:g.x+Math.cos(A)*g.r,y:g.y+Math.sin(A)*g.r}, house:{x:g.x+(HOUSE[0]-E[0])/E[2]*g.r,y:g.y+(HOUSE[1]-E[1])/E[2]*g.r}, pts:P.pts.map(([x,y,w,a,d])=>({x:x*k+off[a],y:y*k+(a==='e'?g.y-G[1]*k:oy+low),w:w*k,a,d})) }; }
+// the picture for the text message (600x750): the Earth's corner lower left, the swell under the van
+function letter(){ const k=1.35, g={x:34,y:742,r:372}, A=SUN.at*Math.PI/180, X=x=>436+(x-237)*k, Y=y=>462+(y-330)*k, h={x:g.x+.50*g.r,y:g.y-.70*g.r}; return { k, off:{e:0,m:0,f:0,y:0}, lip:[X(LIP.tall[0]),X(LIP.tall[1]),Y(LIP.tall[2])], wide:false, globe:g, sun:{...SUN,x:g.x+Math.cos(A)*g.r,y:g.y+Math.sin(A)*g.r}, house:h, pts:PATH.tall.pts.map(([x,y,w,a,d])=>a==='h'?{x:h.x+x*k*.8,y:h.y+y*k,w:w*k,a,d}:{x:X(x),y:Y(y),w:w*k,a,d}) }; }
+function upright(W,H){ const F=FIT; if(F.msg) return letter(); const k=F.k, lin=y=>F.y0+(F.y1-F.y0)*y/400, Y=y=>y<250?F.py(y):F.py(250)+(lin(y)-F.py(250)), G=GLOBE.tall, A=SUN.at*Math.PI/180, g={x:F.px(G[0]),y:Y(G[1]),r:G[2]*k}; if(W>=600) g.x+=Math.min(0,W*.265-(g.x+.478*g.r));   /* tablet: the house stands clear of the van's tail */
+  return { k, off:{e:0,m:0,f:0,y:0}, lip:[F.px(LIP.tall[0]),F.px(LIP.tall[1]),Y(LIP.tall[2])], wide:false, globe:g, sun:{...SUN,x:g.x+Math.cos(A)*g.r,y:g.y+Math.sin(A)*g.r}, house:{x:g.x+.478*g.r,y:g.y-.755*g.r}, pts:PATH.tall.pts.map(([x,y,w,a,d])=>a==='h'?{x:g.x+.478*g.r+x*k,y:g.y-.755*g.r+y*k,w:w*k,a,d}:a==='e'?{x:g.x+(x-G[0])*k,y:g.y+(y-G[1])*k,w:w*k,a,d}:{x:F.px(x),y:Y(y),w:w*k,a,d}) }; }

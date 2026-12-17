@@ -1,0 +1,17 @@
+/* THE RIVER: where the words stand on lying screens. --s is one pixel of the 1440 x 900 drawing. Loaded last. The form: its own file. */
+@media (min-aspect-ratio:1/1) and (min-height:500px){
+:root{ --s:min(.0694444vw,.1111111vh); --ox:calc((100vw - 1440*var(--s))/2); --oy:calc((100vh - 900*var(--s))/2); }
+.headline{ left:calc(var(--ox) + 482*var(--s)); bottom:calc(var(--oy) + 24*var(--s)); width:5.9em; white-space:normal; font-size:calc(89*var(--s)); line-height:.84; z-index:5; text-shadow:0 0 calc(26*var(--s)) rgba(0,3,20,.85),0 0 calc(7*var(--s)) rgba(0,3,20,.7); } .headline span,.headline span:nth-child(n){ display:inline; margin:0; }
+.o-pin::after{ display:none; }
+}
+/* the house on the Earth: its word stands beside the light */
+.foot .o-pin span,.o-pin span{ top:-30px!important; left:14px!important; translate:0 0!important; } .o-pin i{ display:none; } .o-pin::after{ display:none!important; }
+@media (max-aspect-ratio:1/1){ .foot .o-pin span,.o-pin span{ left:-42px!important; top:-38px!important; font-size:18px; } }
+.o-pin span::before{ opacity:.85; } @media (max-aspect-ratio:1/1){ .place span::before{ opacity:.55; } }
+@media (max-aspect-ratio:1/1) and (max-height:720px){ .foot .o-pin span,.o-pin span{ left:-12px!important; } }
+@media (min-aspect-ratio:1/1) and (max-height:499px){ .o-pin{ display:none; } }   /* a phone held sideways: the title stands where the tag would */
+/* words that lie on the bright Earth carry a little more of their own night with them */
+@media (min-aspect-ratio:1/1) and (max-height:499px){ .headline{ text-shadow:0 0 3px rgba(0,4,20,.9),0 0 10px rgba(0,4,20,.8),0 0 26px rgba(0,4,20,.7); } .headline::before{ content:""; position:absolute; z-index:-1; inset:-26px -34px -22px -44px; background:radial-gradient(closest-side,rgba(0,5,24,.80),rgba(0,5,24,.68) 60%,rgba(0,5,24,0)); pointer-events:none; } .top .more{ text-shadow:0 0 3px #000,0 0 8px rgba(0,4,20,.95),0 0 18px rgba(0,4,20,.8); position:relative; } .top .more::before{ content:""; position:absolute; z-index:-1; inset:-2px -22px -4px; background:radial-gradient(closest-side,rgba(0,5,24,.66),rgba(0,5,24,.5) 70%,rgba(0,5,24,0)); pointer-events:none; } }
+@media (max-aspect-ratio:1/1){ .foot .o-pin span{ text-shadow:0 0 3px #000,0 0 6px #000,0 0 12px rgba(0,4,20,.95),0 0 22px rgba(0,4,20,.8); } .o-pin span::before{ opacity:1!important; inset:-10px -22px; } }
+@media (max-aspect-ratio:1/1) and (max-height:720px){ .away#stage::after{ background:linear-gradient(rgba(0,0,0,0),rgba(0,2,10,.80) 26%); } }
+@media (min-aspect-ratio:1/1) and (min-height:500px) and (max-width:1300px){ .top .more{ position:relative; text-shadow:0 0 3px #000,0 0 8px rgba(0,4,20,.95),0 0 18px rgba(0,4,20,.8); } .top .more::before{ content:""; position:absolute; z-index:-1; inset:-2px -26px -4px; background:radial-gradient(closest-side,rgba(0,5,24,.66),rgba(0,5,24,.5) 70%,rgba(0,5,24,0)); pointer-events:none; } }

@@ -1,0 +1,43 @@
+/* FIT: the same picture on every screen. Loaded last. Reading sizes (14 px on phones, 15 on desktop), 44 px targets, large monitors, odd shapes. */
+.sort{ font-weight:500; font-size:14px; line-height:20px; letter-spacing:.09em; text-transform:uppercase; color:#dbe5ff; margin-top:24px; } .sort+.copy{ margin-top:6px; } .title+.sort{ margin-top:14px; } .panel .said{ display:block; font-style:italic; max-width:24em; }
+.again,.who .rating{ min-height:44px; }
+
+/* phone */
+@media (max-aspect-ratio:1/1) and (max-width:599px){ .place span{ font-size:14px; line-height:17px; letter-spacing:.05em; padding-left:.05em; }
+  .place span i{ left:calc(50% + var(--lead,0px)); }
+  .title.long{ font-size:72px; } .copy{ font-size:18px; line-height:25px; } .sort{ margin-top:16px; } .panel .said{ margin-top:12px; }
+}
+@media (max-width:350px){ .name{ letter-spacing:.03em; } }
+@media (max-aspect-ratio:1/1) and (max-width:599px) and (max-height:700px){ .title.long{ font-size:58px; } .copy{ font-size:17px; line-height:23px; } .sort{ margin-top:12px; } }
+
+/* a phone held sideways */
+@media (min-aspect-ratio:1/1) and (max-height:499px){
+  .name{ font-size:14px; line-height:17px; letter-spacing:.03em; max-width:none; } .who .rating{ font-size:14px; line-height:17px; margin-top:2px; } .top .who{ max-width:38vw; } .who .again{ display:inline-flex; white-space:nowrap; min-height:44px; margin-top:-4px; font-size:14px; } .away .who .again,.ordering .who .again{ display:none; } .tel{ min-height:44px; }
+  .sort{ margin-top:8px; line-height:17px; } .sort+.copy{ margin-top:2px; } .title+.sort{ margin-top:0; } .copy{ margin-top:8px; font-size:16px; line-height:21px; }
+}
+
+/* desktop */
+@media (min-aspect-ratio:1/1) and (min-height:500px){ .name{ font-size:15px; } .sort{ font-size:15px; } }
+@media (min-aspect-ratio:1/1) and (min-width:1100px) and (min-height:761px){ .name{ font-size:15px; } }
+@media (min-aspect-ratio:1/1) and (min-height:500px) and (max-height:760px){ .title.long{ font-size:min(9.5vw,12vh); } .copy{ font-size:20px; line-height:28px; } .sort{ margin-top:16px; } }
+
+@media (min-aspect-ratio:1/1) and (min-height:500px) and (max-width:1199px){ .who{ max-width:36vw; } .rating .l{ white-space:nowrap; } }
+
+/* large monitors: --s is one pixel of the 1440 x 900 drawing, so words and fields grow with the picture */
+@media (min-width:1700px) and (min-height:940px) and (min-aspect-ratio:1/1){
+  :root{ --s:min(.0694444vw,.1111111vh,1.8px); --x:calc(48*var(--s)); }
+  .top{ top:calc(32*var(--s)); } .name{ font-size:calc(15*var(--s)); line-height:calc(20*var(--s)); } .town{ font-size:calc(49.7*var(--s)); margin-top:calc(8*var(--s)); }
+  .who .rating{ margin-top:calc(20*var(--s)); column-gap:calc(13*var(--s)); font-size:calc(16*var(--s)); line-height:calc(20*var(--s)); } .rating b{ font-size:calc(56*var(--s)); } .rating .stars{ width:calc(90*var(--s)); height:calc(18*var(--s)); } .who .again{ font-size:calc(16*var(--s)); min-height:calc(44*var(--s)); }
+  .tel{ font-size:calc(18*var(--s)); min-height:calc(50*var(--s)); padding:0 calc(20*var(--s)) 0 calc(16*var(--s)); gap:calc(9*var(--s)); } .tel svg{ width:calc(17*var(--s)); height:calc(17*var(--s)); }
+  .place span,.place small{ font-size:calc(16*var(--s)); line-height:calc(20*var(--s)); }
+  .headline{ left:calc(44*var(--s)); bottom:calc(48*var(--s)); }
+  .panel,.panel.tall{ left:var(--x); top:calc(112*var(--s)); width:calc(640*var(--s)); } .copy{ font-size:calc(23*var(--s)); line-height:calc(33*var(--s)); } .sort{ font-size:calc(15*var(--s)); line-height:calc(20*var(--s)); margin-top:calc(26*var(--s)); } .link,.back{ font-size:calc(19*var(--s)); } .away .back{ top:calc(34*var(--s)); } .panel .pane{ height:calc(66*var(--s)); font-size:calc(23*var(--s)); padding:0 calc(30*var(--s)); }
+}
+.ordering .top .rating{ display:none; }
+.acts .link{ white-space:nowrap; } @media (max-width:599px){ .acts{ gap:16px; } .acts .link{ font-size:16px; } .acts .pane{ padding:0 18px; } }
+@media (min-aspect-ratio:1/1){ .away .who{ max-width:none!important; } .away .name{ white-space:nowrap; } .back{ color:#dbe5ff!important; } }
+/* a narrow lying window: the words keep to the edge, so he and the van have the middle */
+@media (min-aspect-ratio:1/1) and (min-height:500px) and (max-width:1140px){ :root{ --x:34px; } .quote.o{ width:340px; } .panel,.panel.tall{ left:30px; } }
+/* demo only */
+.o-try{ display:flex; flex-wrap:wrap; align-items:center; gap:0 16px; margin-top:8px; min-height:48px; } .o-try span{ font-size:16px; line-height:20px; color:#dce6fc; } .o-try button{ min-height:48px; font-size:17px; font-weight:500; color:#fff; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; }
+@media (max-aspect-ratio:1/1){ [data-step=who] .o-try{ display:none; } } @media (min-aspect-ratio:1/1){ [data-step=who] .o-try{ margin-top:0; } [data-step=who] .o-small{ display:none; } } @media (min-aspect-ratio:1/1) and (max-height:499px){ [data-step=who] .o-try{ display:none; } .o-try{ margin-top:2px; } }
